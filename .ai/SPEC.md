@@ -23,7 +23,7 @@ Limitações verificadas em 01/12/2026:
 - Uma linha sem viagens; nem toda linha opera sábado ou domingo.
 
 ## 4. Derivação para o schema `transit`
-Um script de importação (idempotente, em uma transação) lê a origem e recria as tabelas do site (`src/db/schema.ts`).
+O script `scripts/import-gtfs.ts` (`npm run db:import`; idempotente, em uma transação) lê a origem e recria as tabelas do site (`src/db/schema.ts`). Os apelidos de ruas e terminais ficam em `src/lib/transit/aliases.ts`.
 
 | Dado | Regra |
 | --- | --- |

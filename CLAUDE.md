@@ -31,4 +31,5 @@ Leia `.ai/SPEC.md` antes de implementar qualquer coisa.
 
 ## Comandos
 - `npm run dev` (porta 3100), `npm run build`, `npm run lint`, `npm run typecheck`.
-- `npm run db:generate`, `npm run db:migrate`.
+- `npm test` (regras puras em `src/lib/`).
+- `npm run db:generate`, `npm run db:migrate`, `npm run db:import` (recria os dados do `transit`).

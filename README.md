@@ -14,7 +14,19 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Ajuste a `DATABASE_URL` no `.env` e então:
+Ajuste a `DATABASE_URL` no `.env` (banco com o GTFS no schema `gtfs_fortaleza`). Crie as tabelas do site:
+
+```powershell
+npm run db:migrate
+```
+
+Importe os dados:
+
+```powershell
+npm run db:import
+```
+
+E rode:
 
 ```powershell
 npm run dev
@@ -23,4 +35,4 @@ npm run dev
 Abra `http://localhost:3100`.
 
 ## Situação
-Base do projeto: ainda sem páginas de conteúdo e sem importação dos dados.
+Importação dos dados funcionando; páginas de conteúdo em construção.
