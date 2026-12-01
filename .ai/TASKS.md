@@ -20,6 +20,13 @@
 - [x] Lista de linhas na página inicial
 - [x] Horários em grade, com abas de sentido e de dia
 
+## Pendências em aberto
+- [ ] **Decidir:** incluir a linha 669 (Palmeirinha/Laguna Park), sem viagens, marcada "sem horários"? Hoje o site tem 325 das 326.
+- [ ] **Sugerido:** uma aba por ponto de saída nas linhas com vários (ex.: 051).
+- [ ] **Sugerido:** abrir os horários no dia atual (exige um pequeno script).
+- [ ] **Corrigir:** o resumo de linhas circulares engana (a 051 diz "vai de Messejana a Papicu").
+- [ ] Nomes de ruas com abreviações e sem acentos: completar `src/lib/transit/aliases.ts`.
+
 ## Como foi testado
 - Regras de nomes e horários: `npm test`.
 - Importação: rodada duas vezes com o mesmo resultado; os horários do `transit` batem com os da origem (nada faltando nem sobrando).
