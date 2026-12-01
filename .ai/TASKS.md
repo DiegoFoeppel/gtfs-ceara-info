@@ -6,16 +6,18 @@
 - [x] Schema `transit` e migration inicial
 - [x] Migration aplicada no banco `gtfs`
 - [x] Script de importação (`gtfs_fortaleza` → `transit`)
-- [ ] Queries em `src/db/queries/`
-- [ ] Página da linha e diretório `/linhas`
-- [ ] Páginas de rua e terminal
+- [x] Queries de linhas em `src/db/queries/`
+- [x] Página da linha e diretório `/linhas`
+- [ ] Páginas de rua e terminal, com os links no itinerário
 - [ ] Home com busca
 - [ ] Institucionais, sitemap, robots e JSON-LD
 - [ ] Verificação: build, celular e PageSpeed
+- [ ] Remover a página temporária `/teste` e `src/db/queries/gtfs-source.ts`
 
 ## Como foi testado
 - Regras de nomes e horários: `npm test`.
 - Importação: rodada duas vezes com o mesmo resultado; os horários do `transit` batem com os da origem (nada faltando nem sobrando).
+- Páginas: conferência no navegador em largura de celular (`/linhas`, linhas 042 e 051); build de produção com as 325 linhas; em produção, redirecionamento de slug antigo, 404 e `/teste` bloqueado.
 
 ## Antes de publicar
 - [ ] Dados vigentes
@@ -24,4 +26,6 @@
 ## Ideias para depois (fora da v1)
 - [ ] Índices `/ruas` e `/terminais`
 - [ ] ARCE (metropolitano) e Metrofor
+- [ ] Aviso de feriado na página da linha (a tabela `holidays` já é importada)
+- [ ] Reduzir o HTML de `/linhas` e das linhas longas (até ~730 kB, ~38 kB comprimido)
 - [ ] Tema escuro seguindo o sistema, sem JavaScript

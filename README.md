@@ -35,4 +35,6 @@ npm run dev
 Abra `http://localhost:3100`.
 
 ## Situação
-Importação dos dados funcionando; páginas de conteúdo em construção.
+Funcionam a importação, o diretório `/linhas` e a página de cada linha. Faltam ruas, terminais, busca e páginas institucionais. Os horários importados venceram em 06/06/2026.
+
+Em desenvolvimento, `/teste` mostra o GTFS de origem sem tratamento, para comparação (temporária).
