@@ -55,7 +55,7 @@ Nomes são exibidos com capitalização normal; acentos só onde a origem ou a t
 ### 5.1 Página da linha
 - `<h1>` com número e nome.
 - Resumo gerado do banco: quantidade de paradas, primeira e última saída, terminais atendidos.
-- Tabelas de horários por sentido para **Dias úteis, Sábado e Domingo**. As três ficam no HTML; a navegação entre elas é por âncora. Dia sem operação mostra "não opera".
+- Horários por sentido para **Dias úteis, Sábado e Domingo**, em **grade**. Sentido e dia são escolhidos em abas feitas só com CSS: tudo fica no HTML. Abre na ida e no primeiro dia com operação; dia sem operação mostra "não opera".
 - Dentro de cada sentido, **um quadro por ponto de saída**, com o nome dele. O ponto é o terminal da parada ou, fora de terminais, o nome da parada; paradas do mesmo ponto são unidas sem repetir horários.
 - Horários após a meia-noite aparecem como `00:15`, marcados como do dia seguinte.
 - Itinerário: lista ordenada de paradas, com a rua linkando para `/rua/[slug]` e paradas de terminal para `/terminal/[slug]`.

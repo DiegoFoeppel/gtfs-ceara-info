@@ -15,11 +15,8 @@ describe("quadros de horário", () => {
   it("separa por ponto de saída, sem repetir, com o maior primeiro", () => {
     const boards = buildBoards(rows, "weekday");
     assert.deepEqual(boards.map((b) => [b.place, b.total]), [["Terminal A", 3], ["Terminal B", 1]]);
-    assert.deepEqual(
-      boards[0].hours.map((h) => h.times.map((t) => t.label)),
-      [["04:30", "04:45"], ["00:15"]],
-    );
-    assert.equal(boards[0].hours[1].times[0].nextDay, true);
+    assert.deepEqual(boards[0].times.map((t) => t.label), ["04:30", "04:45", "00:15"]);
+    assert.equal(boards[0].times[2].nextDay, true);
   });
 
   it("fica vazio no dia sem operação", () => {

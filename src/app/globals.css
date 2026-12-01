@@ -119,6 +119,17 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Abas sem JavaScript (src/components/radio-tabs.tsx): esconde os painéis que
+ * não são o da opção marcada. Sem suporte a `:has`, as regras são ignoradas e
+ * todo o conteúdo continua visível.
+ */
+.tabs:has(> fieldset input[value="0"]:checked) > [data-panel]:not([data-panel="0"]),
+.tabs:has(> fieldset input[value="1"]:checked) > [data-panel]:not([data-panel="1"]),
+.tabs:has(> fieldset input[value="2"]:checked) > [data-panel]:not([data-panel="2"]) {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

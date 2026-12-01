@@ -10,7 +10,7 @@ describe("horários", () => {
   });
 
   it("volta ao relógio marcando o dia seguinte", () => {
-    assert.deepEqual(toClockTime(270), { label: "04:30", hour: "04", minute: "30", nextDay: false });
-    assert.deepEqual(toClockTime(1455), { label: "00:15", hour: "00", minute: "15", nextDay: true });
+    assert.deepEqual(toClockTime(270), { label: "04:30", nextDay: false });
+    assert.deepEqual(toClockTime(1455), { label: "00:15", nextDay: true });
   });
 });

@@ -4,6 +4,7 @@ import { DataValidityNotice } from "@/components/data-validity-notice";
 import { RouteLink } from "@/components/line/route-link";
 import { DirectionSchedule } from "@/components/line/schedule";
 import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
+import { RadioTabs } from "@/components/radio-tabs";
 import {
   getDataValidity,
   getRouteByCode,
@@ -15,7 +16,7 @@ import {
   listRouteTerminals,
 } from "@/db/queries/routes";
 import { routeCode } from "@/lib/transit/names";
-import { serviceSpan } from "@/lib/transit/schedule";
+import { serviceSpan, type DepartureRow } from "@/lib/transit/schedule";
 
 export const revalidate = 86400;
 
@@ -23,6 +24,25 @@ const DIRECTIONS = {
   outbound: { anchor: "ida", label: "Ida" },
   inbound: { anchor: "volta", label: "Volta" },
 } as const;
+
+type DirectionPanelProps = {
+  anchor: string;
+  label: string;
+  originName: string;
+  destinationName: string;
+  departures: DepartureRow[];
+};
+
+function DirectionPanel(props: DirectionPanelProps) {
+  return (
+    <section>
+      <h2 className="mb-3 text-lg font-semibold">
+        {props.label}: {props.originName} → {props.destinationName}
+      </h2>
+      <DirectionSchedule id={props.anchor} rows={props.departures} />
+    </section>
+  );
+}
 
 export async function generateStaticParams() {
   return listRouteSlugs();
@@ -111,23 +131,27 @@ export default async function RoutePage({ params }: PageProps<"/linha/[slug]">) 
         </div>
       )}
 
-      <nav aria-label="Nesta página" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm underline underline-offset-4">
-        {sections.map((s) => (
-          <a key={s.id} href={`#${s.anchor}`}>
-            Horários da {s.label.toLowerCase()}
-          </a>
-        ))}
-        <a href="#itinerario">Paradas</a>
-      </nav>
+      <p className="mt-4 text-sm">
+        <a href="#itinerario" className="underline underline-offset-4">
+          Ver paradas
+        </a>
+      </p>
 
-      {sections.map((s) => (
-        <section key={s.id} id={s.anchor} className="mt-8 scroll-mt-4">
-          <h2 className="text-lg font-semibold">
-            {s.label}: {s.originName} → {s.destinationName}
-          </h2>
-          <DirectionSchedule anchor={s.anchor} rows={s.departures} />
-        </section>
-      ))}
+      <div className="mt-4">
+        {sections.length > 1 ? (
+          <RadioTabs
+            name="sentido"
+            label="Sentido"
+            tabs={sections.map((s) => ({
+              id: s.anchor,
+              label: s.label,
+              content: <DirectionPanel {...s} />,
+            }))}
+          />
+        ) : (
+          main && <DirectionPanel {...main} />
+        )}
+      </div>
 
       <section id="itinerario" className="mt-8 scroll-mt-4">
         <h2 className="text-lg font-semibold">Itinerário</h2>

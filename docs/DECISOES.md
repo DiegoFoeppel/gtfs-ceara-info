@@ -49,3 +49,8 @@ Um script no `<head>` e um componente pequeno, no lugar do `next-themes`: menos 
 ## 14. Linhas direto na página inicial
 **Antes:** a home só levava a `/linhas`.
 **Agora:** a home mostra a busca e todas as linhas. `/linhas` continua existindo, com canonical para `/`, para o Google não ver duas páginas iguais.
+
+## 15. Horários em grade com abas
+**Antes:** tabela agrupada por hora, com os dois sentidos e os três dias empilhados.
+**Agora:** grade de horários, mostrando um sentido e um dia por vez.
+**Por quê:** a rolagem era longa demais no celular. As abas usam botões de opção e CSS, sem JavaScript, e o conteúdo escondido continua no HTML.

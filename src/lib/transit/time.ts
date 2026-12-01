@@ -11,8 +11,6 @@ export function parseGtfsTime(value: string): number {
 export type ClockTime = {
   /** `HH:MM` no relógio, entre 00:00 e 23:59. */
   label: string;
-  hour: string;
-  minute: string;
   nextDay: boolean;
 };
 
@@ -22,8 +20,6 @@ export function toClockTime(minutes: number): ClockTime {
   const minute = String(inDay % 60).padStart(2, "0");
   return {
     label: `${hour}:${minute}`,
-    hour,
-    minute,
     nextDay: minutes >= MINUTES_PER_DAY,
   };
 }

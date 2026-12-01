@@ -1,71 +1,47 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { RadioTabs } from "@/components/radio-tabs";
 import { buildBoards, DAY_TYPES, type DepartureRow } from "@/lib/transit/schedule";
 
-/** Os três quadros de um sentido, todos no HTML, com navegação por âncora. */
-export function DirectionSchedule({ anchor, rows }: { anchor: string; rows: DepartureRow[] }) {
-  return (
-    <>
-      <nav aria-label="Dias da semana" className="mt-2 flex gap-2 text-sm">
-        {DAY_TYPES.map((day) => (
-          <a key={day.id} href={`#${anchor}-${day.slug}`} className="rounded-md border px-3 py-1.5 hover:bg-muted">
-            {day.label}
-          </a>
-        ))}
-      </nav>
+/** Horários de um sentido: uma aba por tipo de dia, com as saídas em grade. */
+export function DirectionSchedule({ id, rows }: { id: string; rows: DepartureRow[] }) {
+  const days = DAY_TYPES.map((day) => ({ ...day, boards: buildBoards(rows, day.id) }));
 
-      {DAY_TYPES.map((day) => {
-        const boards = buildBoards(rows, day.id);
-        return (
-          <div key={day.id} id={`${anchor}-${day.slug}`} className="mt-4 scroll-mt-4">
-            <h3 className="font-semibold">{day.label}</h3>
-            {boards.length === 0 && (
-              <p className="mt-1 text-sm text-muted-foreground">Não opera neste dia.</p>
+  return (
+    <RadioTabs
+      name={`dia-${id}`}
+      label="Dia da semana"
+      // Abre no primeiro dia em que a linha opera.
+      defaultIndex={Math.max(0, days.findIndex((day) => day.boards.length > 0))}
+      tabs={days.map((day) => ({
+        id: day.id,
+        label: day.label,
+        content: (
+          <>
+            <h3 className="sr-only">{day.label}</h3>
+            {day.boards.length === 0 && (
+              <p className="text-sm text-muted-foreground">Não opera neste dia.</p>
             )}
-            {boards.map((board) => (
-              <div key={board.place} className="mt-2">
-                <h4 className="text-sm">
+            {day.boards.map((board) => (
+              <div key={board.place} className="mb-5">
+                <h4 className="mb-2 text-sm">
                   Saídas de <strong>{board.place}</strong>{" "}
                   <span className="text-muted-foreground">({board.total})</span>
                 </h4>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-14">Hora</TableHead>
-                      <TableHead>Saídas</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {board.hours.map((row) => (
-                      <TableRow key={row.key}>
-                        <TableHead scope="row" className="tabular-nums">
-                          {row.times[0].hour}h
-                        </TableHead>
-                        <TableCell className="whitespace-normal">
-                          <span className="flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
-                            {row.times.map((time) => (
-                              <span key={time.label}>
-                                {time.label}
-                                {time.nextDay && <sup title="Dia seguinte">+1</sup>}
-                              </span>
-                            ))}
-                          </span>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                <ol className="grid grid-cols-5 gap-1.5 sm:grid-cols-8">
+                  {board.times.map((time) => (
+                    <li
+                      key={`${time.label}${time.nextDay}`}
+                      className="rounded-md border py-1.5 text-center text-sm tabular-nums"
+                    >
+                      {time.label}
+                      {time.nextDay && <sup title="Dia seguinte">+1</sup>}
+                    </li>
+                  ))}
+                </ol>
               </div>
             ))}
-          </div>
-        );
-      })}
-    </>
+          </>
+        ),
+      }))}
+    />
   );
 }

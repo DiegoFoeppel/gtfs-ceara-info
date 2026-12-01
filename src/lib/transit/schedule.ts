@@ -15,11 +15,10 @@ export type DepartureRow = {
   minutes: number;
 };
 
-export type HourRow = { key: string; times: ClockTime[] };
-export type PlaceBoard = { place: string; total: number; hours: HourRow[] };
+export type PlaceBoard = { place: string; total: number; times: ClockTime[] };
 
 /**
- * Um quadro por ponto de saída, em linhas por hora. Paradas do mesmo ponto são
+ * Um quadro por ponto de saída, em ordem de horário. Paradas do mesmo ponto são
  * unidas sem repetir horários. O ponto com mais saídas vem primeiro.
  */
 export function buildBoards(rows: DepartureRow[], dayType: DayType): PlaceBoard[] {
@@ -31,18 +30,11 @@ export function buildBoards(rows: DepartureRow[], dayType: DayType): PlaceBoard[
   }
 
   return [...byPlace]
-    .map(([place, set]) => {
-      const hours = new Map<number, ClockTime[]>();
-      for (const minutes of [...set].sort((a, b) => a - b)) {
-        const hour = Math.floor(minutes / 60);
-        hours.set(hour, [...(hours.get(hour) ?? []), toClockTime(minutes)]);
-      }
-      return {
-        place,
-        total: set.size,
-        hours: [...hours].map(([hour, times]) => ({ key: String(hour), times })),
-      };
-    })
+    .map(([place, set]) => ({
+      place,
+      total: set.size,
+      times: [...set].sort((a, b) => a - b).map(toClockTime),
+    }))
     .sort((a, b) => b.total - a.total || a.place.localeCompare(b.place, "pt-BR"));
 }
 
