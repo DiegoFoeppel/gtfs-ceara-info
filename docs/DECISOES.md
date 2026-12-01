@@ -42,3 +42,6 @@ Dos 1.885 nomes extraídos, 915 têm uma parada só. Ruas com uma única linha f
 
 ## 12. Controle de migrations próprio
 As migrations do site são registradas em `drizzle.__transit_migrations`. O banco `gtfs` é compartilhado, e a tabela padrão do Drizzle poderia misturar o histórico de projetos diferentes.
+
+## 13. Tema escuro sem biblioteca
+Um script no `<head>` e um componente pequeno, no lugar do `next-themes`: menos JavaScript no celular e o mesmo comportamento do StudyHub.

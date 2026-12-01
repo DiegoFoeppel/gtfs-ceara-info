@@ -14,6 +14,9 @@
 - [ ] Verificação: build, celular e PageSpeed
 - [ ] Remover a página temporária `/teste` e `src/db/queries/gtfs-source.ts`
 
+## Ajustes
+- [x] Tema claro, escuro e do sistema
+
 ## Como foi testado
 - Regras de nomes e horários: `npm test`.
 - Importação: rodada duas vezes com o mesmo resultado; os horários do `transit` batem com os da origem (nada faltando nem sobrando).
@@ -28,4 +31,3 @@
 - [ ] ARCE (metropolitano) e Metrofor
 - [ ] Aviso de feriado na página da linha (a tabela `holidays` já é importada)
 - [ ] Reduzir o HTML de `/linhas` e das linhas longas (até ~730 kB, ~38 kB comprimido)
-- [ ] Tema escuro seguindo o sistema, sem JavaScript

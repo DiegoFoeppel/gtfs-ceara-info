@@ -62,6 +62,9 @@ Nomes são exibidos com capitalização normal; acentos só onde a origem ou a t
 - Linhas relacionadas (mesmos terminais), para links internos.
 - Slug com código válido e nome antigo redireciona (permanente) para o slug atual.
 
+### 5.2 Tema
+Claro, escuro ou sistema (padrão), escolhido no topo de todas as páginas. A escolha fica no navegador e é aplicada antes do primeiro desenho.
+
 ## 6. SEO
 - ISR com `revalidate = 86400`.
 - Título, descrição e canonical por página; breadcrumbs visíveis.
