@@ -24,6 +24,7 @@
 - Regras de nomes e horários: `npm test`.
 - Importação: rodada duas vezes com o mesmo resultado; os horários do `transit` batem com os da origem (nada faltando nem sobrando).
 - Páginas: conferência no navegador em largura de celular (`/linhas`, linhas 042 e 051); build de produção com as 325 linhas; em produção, redirecionamento de slug antigo, 404 e `/teste` bloqueado.
+- Ajustes: no navegador, tema (inclusive ao recarregar), busca, home e abas das linhas 042 e 051, em largura de celular; build de produção.
 
 ## Antes de publicar
 - [ ] Dados vigentes
@@ -33,4 +34,4 @@
 - [ ] Índices `/ruas` e `/terminais`
 - [ ] ARCE (metropolitano) e Metrofor
 - [ ] Aviso de feriado na página da linha (a tabela `holidays` já é importada)
-- [ ] Reduzir o HTML de `/linhas` e das linhas longas (até ~730 kB, ~38 kB comprimido)
+- [ ] Reduzir o HTML da home e de `/linhas` (~390 kB, ~30 kB comprimido)
