@@ -9,13 +9,14 @@
 - [x] Queries de linhas em `src/db/queries/`
 - [x] Página da linha e diretório `/linhas`
 - [ ] Páginas de rua e terminal, com os links no itinerário
-- [ ] Home com busca
+- [ ] Home: listas de terminais e ruas (junto com essas páginas)
 - [ ] Institucionais, sitemap, robots e JSON-LD
 - [ ] Verificação: build, celular e PageSpeed
 - [ ] Remover a página temporária `/teste` e `src/db/queries/gtfs-source.ts`
 
 ## Ajustes
 - [x] Tema claro, escuro e do sistema
+- [x] Busca de linhas por nome ou número
 
 ## Como foi testado
 - Regras de nomes e horários: `npm test`.

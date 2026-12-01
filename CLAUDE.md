@@ -17,7 +17,7 @@ Leia `.ai/SPEC.md` antes de implementar qualquer coisa.
 - ISR clássico: `export const revalidate = 86400` (número literal) em cada rota, com `generateStaticParams` nas dinâmicas. `cacheComponents` fica desligado.
 - Toda rota tem `generateMetadata` (ou `metadata`) com título, descrição e canonical.
 - **Não ler `searchParams` em páginas indexáveis** (torna a rota dinâmica). Abas e filtros são âncoras ou rotas com `<Link>`; todo o conteúdo precisa estar no HTML.
-- `"use client"` só onde há interação (ex.: busca da home), no menor componente possível.
+- `"use client"` só onde há interação (busca de linhas, tema), no menor componente possível. A busca filtra no navegador uma lista que já vem completa no HTML.
 - Zero mapas (Leaflet/MapLibre) na v1. Sem fontes web nem bibliotecas pesadas no cliente.
 - O schema `gtfs_fortaleza` é **somente leitura**; o drizzle-kit só gerencia `transit`.
 - Nome e domínio do site vêm de `src/lib/site.ts`; nunca escrevê-los soltos nas páginas.

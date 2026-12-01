@@ -49,7 +49,15 @@ export async function listRoutes() {
     // A ordem do enum põe a ida antes da volta.
     .orderBy(sql`${routes.code}::int`, asc(routeDirections.direction));
 
-  return rows.filter((row, i) => row.slug !== rows[i - 1]?.slug);
+  return rows
+    .filter((row, i) => row.slug !== rows[i - 1]?.slug)
+    .map(({ slug, code, name, originName, destinationName }) => ({
+      slug,
+      code,
+      name,
+      originName,
+      destinationName,
+    }));
 }
 
 export const getRouteByCode = cache(async (code: string) => {
