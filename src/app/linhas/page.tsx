@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   title: "Todas as linhas de ônibus de Fortaleza",
   description:
     "Lista das linhas de ônibus de Fortaleza por número, com origem, destino e horários de cada uma.",
-  alternates: { canonical: "/linhas" },
+  // A página inicial tem a mesma lista; é ela que deve ser indexada.
+  alternates: { canonical: "/" },
 };
 
 export default async function RoutesPage() {

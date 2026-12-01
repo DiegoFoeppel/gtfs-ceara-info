@@ -45,3 +45,7 @@ As migrations do site são registradas em `drizzle.__transit_migrations`. O banc
 
 ## 13. Tema escuro sem biblioteca
 Um script no `<head>` e um componente pequeno, no lugar do `next-themes`: menos JavaScript no celular e o mesmo comportamento do StudyHub.
+
+## 14. Linhas direto na página inicial
+**Antes:** a home só levava a `/linhas`.
+**Agora:** a home mostra a busca e todas as linhas. `/linhas` continua existindo, com canonical para `/`, para o Google não ver duas páginas iguais.

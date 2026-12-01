@@ -17,6 +17,7 @@
 ## Ajustes
 - [x] Tema claro, escuro e do sistema
 - [x] Busca de linhas por nome ou número
+- [x] Lista de linhas na página inicial
 
 ## Como foi testado
 - Regras de nomes e horários: `npm test`.

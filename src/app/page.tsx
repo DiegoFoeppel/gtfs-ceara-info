@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { site } from "@/lib/site";
+import { RouteDirectory } from "@/components/line/route-directory";
+import { listRoutes } from "@/db/queries/routes";
+
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
+  title: { absolute: "Ônibus de Fortaleza: linhas e horários" },
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const routes = await listRoutes();
+
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">{site.name}</h1>
-      <p className="mt-2 text-muted-foreground">{site.description}</p>
-      <p className="mt-4">
-        <Link href="/linhas" className="font-medium underline underline-offset-4">
-          Ver todas as linhas e horários
-        </Link>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Linhas e horários de ônibus de Fortaleza
+      </h1>
+      <p className="mt-2 text-muted-foreground">
+        Busque pelo nome ou número para ver horários e paradas.
       </p>
+      <RouteDirectory routes={routes} />
     </>
   );
 }

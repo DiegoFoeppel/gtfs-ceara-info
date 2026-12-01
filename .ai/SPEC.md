@@ -44,8 +44,8 @@ Nomes são exibidos com capitalização normal; acentos só onde a origem ou a t
 ## 5. Rotas
 | Rota | Conteúdo |
 | --- | --- |
-| `/` | Busca rápida (Client Component leve, por número, nome ou rua) e listas de links: principais linhas, terminais e ruas com mais linhas |
-| `/linhas` | Todas as linhas em uma página, agrupadas por faixa de número: código, nome, origem/destino. Busca por nome ou número (sem acento, palavras em qualquer ordem) que filtra a lista no navegador |
+| `/` | Busca (por número ou nome) e a lista completa de linhas logo na abertura. Terminais e ruas com mais linhas entram junto com essas páginas, assim como a busca por rua |
+| `/linhas` | Todas as linhas em uma página, agrupadas por faixa de número: código, nome, origem/destino. Busca por nome ou número (sem acento, palavras em qualquer ordem) que filtra a lista no navegador. Mesmo conteúdo da `/`, com canonical apontando para ela |
 | `/linha/[slug]` | Ver 5.1 |
 | `/rua/[slug]` | Linhas que **param** na via, com link para cada uma |
 | `/terminal/[slug]` | Linhas que saem ou passam no terminal |

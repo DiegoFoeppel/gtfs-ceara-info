@@ -35,6 +35,6 @@ npm run dev
 Abra `http://localhost:3100`.
 
 ## Situação
-Funcionam a importação, o diretório `/linhas` e a página de cada linha. Faltam ruas, terminais, busca e páginas institucionais. Os horários importados venceram em 06/06/2026.
+Funcionam a importação, a lista de linhas com busca, a página de cada linha e o tema claro/escuro. Faltam ruas, terminais e páginas institucionais. Os horários importados venceram em 06/06/2026.
 
 Em desenvolvimento, `/teste` mostra o GTFS de origem sem tratamento, para comparação (temporária).
